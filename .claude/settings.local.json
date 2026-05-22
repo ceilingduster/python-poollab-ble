@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:poollab.org)",
+      "Read(//tmp/**)",
+      "Bash(curl -sSL -o poollab2_ble.pdf \"https://poollab.org/v2/download/documentation/PoolLab2_BLE_API_reference.pdf\" -w \"v2: HTTP %{http_code} size=%{size_download}\\\\n\")",
+      "Bash(curl -sSL -o poollab_static_ble.pdf \"https://poollab.org/static/api/BLE.pdf\" -w \"static: HTTP %{http_code} size=%{size_download}\\\\n\")",
+      "Bash(python3 -c \"import ast; ast.parse\\(open\\('poollab_read.py'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "Bash(python3 -m py_compile poollab_read.py)",
+      "Bash(python3 poollab_read.py --help)"
+    ]
+  }
+}
